@@ -87,8 +87,8 @@ h1 .l { display: inline-block; animation: letter-rise .7s var(--ease) calc(var(-
   opacity: calc(1 - var(--t) * 1.8); transform: translateY(calc(var(--t) * 240px)) rotate(calc(var(--t) * 8deg)); }
 .gitcmds { position: absolute; inset: 0; z-index: 0; pointer-events: none; animation: cmds-burst 1.2s cubic-bezier(.16, .84, .24, 1) .1s both; }
 .gitcmd { position: absolute; display: inline-flex; gap: .5rem; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: #0d0d0e; font-family: var(--mono); font-size: 13px; line-height: 1; white-space: nowrap; color: #c7c7cc; transform: rotate(var(--r)); animation: cmd-float 7s ease-in-out infinite; }
-.gitcmd:nth-child(2n) { animation-duration: 9s; animation-delay: -3s; }
-.gitcmd:nth-child(3n) { animation-duration: 8s; animation-delay: -5s; }
+.gitcmd:nth-child(2n) { animation-duration: 9s, auto; animation-delay: -3s, 0s; }
+.gitcmd:nth-child(3n) { animation-duration: 8s, auto; animation-delay: -5s, 0s; }
 .gitcmd b { font-weight: 400; color: #555; }
 @supports (animation-timeline: scroll()) {
   .gitcmd { animation: cmd-float 7s ease-in-out infinite, cmd-scatter linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 420px; }
