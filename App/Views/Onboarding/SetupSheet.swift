@@ -6,6 +6,7 @@ import ShiftCore
 /// A sheet on the main window, laid out like macOS's own setup panels: left-aligned, fixed size, actions at the bottom right.
 struct SetupSheet: View {
     @Environment(SetupFlow.self) private var flow
+    @Environment(AppModel.self) private var model
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -26,11 +27,20 @@ struct SetupSheet: View {
     }
 
     private var footer: some View {
-        HStack {
-            Button("Cancel") { flow.isPresented = false }
-                .keyboardShortcut(.cancelAction)
+        // With a project already added, the last page can just close: Back moves left, Done takes its place.
+        let readyWithProject = flow.page == .ready && !model.projects.isEmpty
+        return HStack {
+            if readyWithProject {
+                if let back = flow.move(by: -1) { Button("Back") { flow.page = back } }
+            } else {
+                Button("Cancel") { flow.isPresented = false }
+                    .keyboardShortcut(.cancelAction)
+            }
             Spacer()
-            if let back = flow.move(by: -1) {
+            if readyWithProject {
+                Button("Done") { flow.isPresented = false }
+                    .keyboardShortcut(.cancelAction)
+            } else if let back = flow.move(by: -1) {
                 Button("Back") { flow.page = back }
             }
             switch flow.page {
