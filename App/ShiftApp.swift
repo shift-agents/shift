@@ -45,7 +45,7 @@ struct ShiftApp: App {
             }
             // At first launch with what's missing, from Settings › Setup, and when a new project needs something.
             .sheet(isPresented: Bindable(delegate.setupFlow).isPresented) {
-                SetupSheet().environment(delegate.setupFlow)
+                SetupSheet().environment(delegate.model).environment(delegate.setupFlow)
             }
             // An agent signed out: straight to signing it in again, unless the sheet is already up. Closed again when
             // its tasks carry on without it (signed in elsewhere).
