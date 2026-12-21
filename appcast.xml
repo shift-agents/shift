@@ -559,5 +559,16 @@ The 2-bullet minimum would mean making changes up. Hold off releasing until some
 - Pushing to Git shows a progress panel with the upload percentage, and slow pushes no longer time out while they're still uploading]]></description>
       <enclosure url="https://github.com/fabiogiolito/shift/releases/download/v0.2.26/Shift-0.2.26.zip" sparkle:edSignature="KvVRJ82Kx1gWQBR0X0IqsRpdMr7UWCMGmtszSd8kC130VYdd7toQnwWTSJU27bO9Sy4SJ2psD2Nd85viItzkDw==" length="6620449" type="application/octet-stream"/>
     </item>
+    <item>
+      <title>0.2.27</title>
+      <pubDate>Mon, 21 Dec 2026 14:20:53 +0000</pubDate>
+      <sparkle:version>49</sparkle:version>
+      <sparkle:shortVersionString>0.2.27</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description sparkle:format="markdown"><![CDATA[- Shift no longer asks you to sign in to Claude Code again when an agent only quotes another tool's "Not logged in" message
+- Shift no longer asks you to connect GitHub at launch when your network isn't up yet
+- When you already have a project, the last setup page shows Back and Done]]></description>
+      <enclosure url="https://github.com/shift-agents/shift/releases/download/v0.2.27/Shift-0.2.27.zip" sparkle:edSignature="AR2b8JN8YgyZznIpB6Z9l2No28iKWm/k4Irbv/C5g3dwRNLI66Txe3SZsUCz/HhfKNz8y+XSK9qbQLlfwjIwAA==" length="6621347" type="application/octet-stream"/>
+    </item>
   </channel>
 </rss>
