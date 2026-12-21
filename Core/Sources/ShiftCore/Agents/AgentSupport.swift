@@ -331,8 +331,13 @@ extension OutcomeProtocol {
             return .completed(summary: message.isEmpty ? "Done." : short(message))
         }
         let reason = short(error ?? "")
+        // Only the CLI's own error counts: an agent quoting another tool's "Not logged in" isn't signed out.
+        if isSignedOut(reason) { return .blocked(reason: signedOut) }
         return .blocked(reason: reason.isEmpty ? "The agent stopped unexpectedly (exit code \(exitCode))." : reason)
     }
+
+    /// The reason `parse` gives when the agent's CLI says it's signed out; `AppModel` saves it as `TaskItem.signedOutReason`.
+    static let signedOut = "Signed out"
 
     /// The title and description the agent gave in `message`, wherever in it they are.
     static func described(in message: String) -> (title: String?, description: String?) {

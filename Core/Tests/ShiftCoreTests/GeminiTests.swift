@@ -114,7 +114,7 @@ final class GeminiTests: XCTestCase {
         let (failed, _, _) = turn([initialized, created, nested])
         XCTAssertEqual(failed.error, "API key not valid. Please pass a valid API key.")
         XCTAssertEqual(OutcomeProtocol.parse(finalMessage: nil, exitCode: 0, error: failed.error, cliFailed: failed.cliFailed),
-                       .blocked(reason: "API key not valid. Please pass a valid API key."))
+                       .blocked(reason: OutcomeProtocol.signedOut))
         // agy's own wording, from its binary.
         XCTAssertTrue(TaskItem.isUsageLimit("You've reached your quota limit. Resets in 3h"))
         XCTAssertTrue(TaskItem.isUsageLimit("Your AI credits balance is too low to continue."))

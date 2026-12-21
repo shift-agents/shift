@@ -2826,7 +2826,7 @@ public final class AppModel {
         task.summary = settled.summary ?? task.summary
         task.question = settled.question
         task.approvalRequest = nil
-        task.blockedReason = settled.blockedReason.map { OutcomeProtocol.isSignedOut($0) ? TaskItem.signedOutReason(task.agent) : $0 }
+        task.blockedReason = settled.blockedReason.map { $0 == OutcomeProtocol.signedOut ? TaskItem.signedOutReason(task.agent) : $0 }
         task.options = settled.options
         task.activity = nil
         task.isResolvingConflict = false

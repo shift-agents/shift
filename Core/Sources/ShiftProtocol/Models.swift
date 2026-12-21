@@ -596,11 +596,9 @@ public struct TaskItem: Codable, Identifiable, Hashable, Sendable {
             || isUsageLimited || isSignedOut
     }
 
-    /// Blocked because the agent's login expired or it was signed out. Saved as `signedOutReason`; the agent's own
-    /// wording is matched too, for tasks saved before.
-    public var isSignedOut: Bool {
-        status == .blocked && blockedReason.map { $0 == Self.signedOutReason(agent) || OutcomeProtocol.isSignedOut($0) } == true
-    }
+    /// Blocked because the agent's login expired or it was signed out, saved as `signedOutReason`. Not matched on the
+    /// reason's wording: an agent's own reason can quote another tool's "Not logged in".
+    public var isSignedOut: Bool { status == .blocked && blockedReason == Self.signedOutReason(agent) }
 
     /// In place of the agent's own error, which tells you to run a command: Shift signs it in.
     public static func signedOutReason(_ agent: AgentKind) -> String { "Signed out of \(agent.displayName)" }

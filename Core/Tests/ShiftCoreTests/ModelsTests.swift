@@ -27,7 +27,7 @@ final class ModelsTests: XCTestCase {
         var task = TaskItem(id: 1, projectID: UUID(), title: "T", agent: .claudeCode, branch: "b", worktreePath: "/w",
                             prompts: [Prompt(text: "Make it blue")])
         task.status = .blocked
-        task.blockedReason = "Failed to authenticate: this login reached its time limit and cannot be renewed. Run claude auth login to sign in again"
+        task.blockedReason = TaskItem.signedOutReason(.claudeCode)
         XCTAssertTrue(task.isSignedOut)
         XCTAssertTrue(task.canResume)
         XCTAssertEqual(AppModel.resumePrompt(task), "Make it blue", "no session: the prompt never got there")
@@ -35,6 +35,8 @@ final class ModelsTests: XCTestCase {
         XCTAssertTrue(AppModel.resumePrompt(task).hasSuffix("Make it blue"))
         task.blockedReason = "The tests for the authentication middleware fail."
         XCTAssertFalse(task.isSignedOut)
+        task.blockedReason = "I can't check it: `paradev auth whoami` says \"Error: Not logged in\"."
+        XCTAssertFalse(task.isSignedOut, "an agent quoting another tool's error isn't signed out")
         XCTAssertEqual(AppModel.resumePrompt(task), AppModel.continuePrompt)
     }
 

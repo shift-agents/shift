@@ -175,7 +175,9 @@ final class AgentAdapterTests: XCTestCase {
     }
 
     func testFailuresAreBlocked() {
-        XCTAssertEqual(OutcomeProtocol.parse(finalMessage: nil, exitCode: 1, error: "Not logged in"), .blocked(reason: "Not logged in"))
+        XCTAssertEqual(OutcomeProtocol.parse(finalMessage: nil, exitCode: 1, error: "Not logged in"), .blocked(reason: OutcomeProtocol.signedOut))
+        XCTAssertEqual(OutcomeProtocol.parse(finalMessage: "`paradev auth whoami`: Not logged in.\nSHIFT_STATUS: blocked", exitCode: 0),
+                       .blocked(reason: "`paradev auth whoami`: Not logged in."), "the agent quoting another tool stays as written")
         XCTAssertEqual(OutcomeProtocol.parse(finalMessage: nil, exitCode: 143),
                        .blocked(reason: "The agent stopped unexpectedly (exit code 143)."))
         // The CLI failing beats anything the message says, even with exit code 0.

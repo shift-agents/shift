@@ -41,7 +41,9 @@ public enum MacSetup {
         return await (name.trimmingCharacters(in: .whitespacesAndNewlines), email.trimmingCharacters(in: .whitespacesAndNewlines))
     }
 
-    public static func isGitHubConnected() async -> Bool { await run(["gh", "auth", "status"]).ok }
+    /// `gh auth token` only reads the saved login; `gh auth status` also checks it online, and fails while the network
+    /// isn't up yet at login, which asked to connect again at launch.
+    public static func isGitHubConnected() async -> Bool { await run(["gh", "auth", "token"]).ok }
 
     public static func hasPackageManager(_ name: String) async -> Bool { await run([name, "--version"]).ok }
 
